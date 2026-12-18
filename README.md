@@ -12,7 +12,7 @@ Windows CCD 光谱浏览、时间序列对比和批量导出。安装依赖后�
 启动时只列出 synthetic 文件名，点击 A.csv，再按 Ctrl 选择 B.xlsx。A 有一个零基准和一个缺失值，B 波长间隔不等。首次选择真实目录会替换演示目录，再次 Open Folder 追加目录。扫描只看当前层。Refresh 重新扫描，Remove folders 仅清空列表。Ctrl / Shift 多选，列表顺序用于图板编号。
 
 - 选择实验文件夹，保持 Auto。宽表读取首个工作表，A1 为 Wavelength 或空白，首行其他列是秒，允许 bare_si、BareSi、dark 参考列，自动跳过。时间取原表。其他表头可手动指定 Wide。轴必须严格单调，降序将连同数据一起反转。
-- 原始 CCD 选 1217，先点 Wavelength file 选与通道匹配的 XLSX 或单列 CSV。也可用 synthetic/raw/axis.csv 配合该目录的 CCD.csv。独立文件首列为数值，可带 Wavelength 表头。原始每行一帧，首行为连续 0…N−1 时自动跳过，尾随逗号产生的全空末列忽略。可以强制 Channel IDs 为 Yes 或 No。默认首帧 0.5 秒，间隔 0.5 秒，按需修改后点 Reload selection。请确认所用波长标定匹配仪器。
+- 打开包含原始 CCD 数据的文件夹，先点 Wavelength file 选与通道匹配的 XLSX 或单列 CSV。也可用 synthetic/raw/axis.csv 配合该目录的 CCD.csv。独立文件首列为数值，可带 Wavelength 表头。原始每行一帧，首行为连续 0…N−1 时自动跳过，尾随逗号产生的全空末列忽略。可以强制 Channel IDs 为 Yes 或 No。默认首帧 0.5 秒，间隔 0.5 秒，按需修改后点 Reload selection。请确认所用波长标定匹配仪器。
 - CSV 使用 UTF-8 逗号分隔。空值记作 NaN，缺失数据以白色和断线呈现。矩阵始终是 float64 [波长, 时间]，不补值。波长文件、采样配置对当前批次共用，轴不同的多实验推荐直接选各自带轴的宽表。
 - 鼠标拖动平移，滚轮缩放。单击地图用该点替换两个列表。输入多个值用英文逗号分隔，按 Enter 或 Apply curves，十字线跟随第一项。滑块按第一个实验帧序号工作，替换时间列表。请求超范围时取最近端点，图例显示实际值，长图例可悬停。多选时以左侧信息核对完整路径。参考时间留空取各自首帧。归一化为独立数组，零分母与无效值留空。
 - Shared color scale 按当前实验组共用范围。Set limits 输入当前标签的 Min、Max 并锁定；Auto 解除锁定。切换归一化方法或参考时间会重置归一化色限。独立调轴先取消对应 Link，再选 Panel，X / Y 输入 min,max；Reset View 恢复全图。
