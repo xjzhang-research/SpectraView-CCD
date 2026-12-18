@@ -1,0 +1,8 @@
+numpy
+pandas
+openpyxl
+python-calamine
+PySide6-Essentials>=6.8
+pyqtgraph
+matplotlib
+psutil

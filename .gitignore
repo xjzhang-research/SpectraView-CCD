@@ -1,0 +1,12 @@
+.vendor/
+.cache/
+synthetic/raw/*.npz
+__pycache__/
+*.npz
+*.log
+
+
+*.xlsx
+*.csv
+!synthetic/*.csv
+!synthetic/*.xlsx
